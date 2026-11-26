@@ -1,0 +1,218 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-1234567890ab",
+    "name": "AI Return & Warranty Guardian API",
+    "description": "Postman Collection for AI Return & Warranty Guardian Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "Text Extraction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Amazon order #408-1234567-8901234 confirmed on 12 Oct 2026. Sony WH-1000XM5 Wireless Headphones for Rs. 29,990. Delivered on 14 Oct 2026.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/extract/text",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "extract", "text"]
+        }
+      }
+    },
+    {
+      "name": "Receipt Extraction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"imageUrl\": \"https://ik.imagekit.io/demo/sample-receipt.jpg\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/extract/receipt",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "extract", "receipt"]
+        }
+      }
+    },
+    {
+      "name": "ImageKit Auth Tokens",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/upload/auth",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "upload", "auth"]
+        }
+      }
+    },
+    {
+      "name": "Create Purchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productName\": \"Sony WH-1000XM5 Wireless Headphones\",\n  \"category\": \"electronics\",\n  \"platform\": \"Amazon\",\n  \"seller\": \"Appario Retail\",\n  \"purchaseDate\": \"2026-10-01\",\n  \"deliveryDate\": \"2026-10-03\",\n  \"price\": 29990,\n  \"currency\": \"INR\",\n  \"orderId\": \"408-1234567-8901234\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/purchases",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "purchases"]
+        }
+      }
+    },
+    {
+      "name": "Get All Purchases",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/purchases",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "purchases"]
+        }
+      }
+    },
+    {
+      "name": "Get Purchase By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/purchases/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "purchases", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "REPLACE_WITH_PURCHASE_ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Purchase",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productName\": \"Sony WH-1000XM5 Wireless Headphones (Black)\",\n  \"price\": 28990\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/purchases/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "purchases", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "REPLACE_WITH_PURCHASE_ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Recalculate Purchase Deadlines",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/purchases/:id/recalculate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "purchases", ":id", "recalculate"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "REPLACE_WITH_PURCHASE_ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Purchase",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/purchases/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "purchases", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "REPLACE_WITH_PURCHASE_ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Generate Return/Warranty Message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"return\",\n  \"purchase\": {\n    \"productName\": \"Sony WH-1000XM5 Headphones\",\n    \"platform\": \"Amazon\",\n    \"orderId\": \"408-1234567-8901234\",\n    \"purchaseDate\": \"2026-10-01\",\n    \"price\": 29990,\n    \"currency\": \"INR\",\n    \"returnPolicy\": {\n      \"deadline\": \"2026-10-10\"\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/messages/generate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "messages", "generate"]
+        }
+      }
+    }
+  ]
+}

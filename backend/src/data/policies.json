@@ -1,0 +1,72 @@
+[
+  {
+    "platform": "Amazon",
+    "category": "electronics",
+    "returnDays": 7,
+    "warrantyMonths": 12,
+    "source": "Amazon Standard Electronics Return Policy"
+  },
+  {
+    "platform": "Amazon",
+    "category": "fashion",
+    "returnDays": 10,
+    "warrantyMonths": 0,
+    "source": "Amazon Clothing & Accessories Policy"
+  },
+  {
+    "platform": "Amazon",
+    "category": "default",
+    "returnDays": 10,
+    "warrantyMonths": 6,
+    "source": "Amazon General Return Policy"
+  },
+  {
+    "platform": "Flipkart",
+    "category": "electronics",
+    "returnDays": 7,
+    "warrantyMonths": 12,
+    "source": "Flipkart Electronics Policy"
+  },
+  {
+    "platform": "Flipkart",
+    "category": "fashion",
+    "returnDays": 14,
+    "warrantyMonths": 0,
+    "source": "Flipkart Fashion Policy"
+  },
+  {
+    "platform": "Apple",
+    "category": "electronics",
+    "returnDays": 14,
+    "warrantyMonths": 12,
+    "source": "Apple Official 14-Day Return & Limited Warranty Policy"
+  },
+  {
+    "platform": "Nike",
+    "category": "fashion",
+    "returnDays": 30,
+    "warrantyMonths": 24,
+    "source": "Nike 30-Day Return & 2-Year Footwear Guarantee"
+  },
+  {
+    "platform": "Best Buy",
+    "category": "electronics",
+    "returnDays": 15,
+    "warrantyMonths": 12,
+    "source": "Best Buy Standard Return & Exchange Promise"
+  },
+  {
+    "platform": "Samsung",
+    "category": "electronics",
+    "returnDays": 14,
+    "warrantyMonths": 12,
+    "source": "Samsung Official Store Return & Warranty Policy"
+  },
+  {
+    "platform": "Myntra",
+    "category": "fashion",
+    "returnDays": 14,
+    "warrantyMonths": 0,
+    "source": "Myntra 14-Day Easy Return Policy"
+  }
+]
