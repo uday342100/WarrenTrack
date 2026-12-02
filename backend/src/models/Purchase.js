@@ -2,6 +2,11 @@ const mongoose = require("mongoose");
 
 const purchaseSchema = new mongoose.Schema(
   {
+    userId: {
+      type: String,
+      required: [true, "Owner userId is required"],
+      index: true,
+    },
     productName: {
       type: String,
       required: [true, "Product name is required"],
@@ -74,7 +79,8 @@ const purchaseSchema = new mongoose.Schema(
   }
 );
 
-// Index for sorting by return deadline and purchase date
+// Index for sorting by return deadline and purchase date scoped by owner
+purchaseSchema.index({ userId: 1, "returnPolicy.deadline": 1, purchaseDate: -1 });
 purchaseSchema.index({ "returnPolicy.deadline": 1 });
 purchaseSchema.index({ purchaseDate: -1 });
 

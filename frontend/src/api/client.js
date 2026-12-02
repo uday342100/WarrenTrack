@@ -18,6 +18,12 @@ const resolveApiBaseUrl = () => {
       return clean.endsWith("/api") ? clean : `${clean}/api`;
     }
 
+    // During Vite dev server, use the built-in /api proxy -> http://localhost:5000
+    // This works seamlessly across localhost, 127.0.0.1, and LAN/virtual adapter IPs
+    if (import.meta.env.DEV) {
+      return "/api";
+    }
+
     // Always prefer localhost:5000 when running on localhost to avoid stale LAN IPs
     if (isLocalhost) {
       return "http://localhost:5000/api";
@@ -43,6 +49,28 @@ const apiClient = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+});
+
+let authTokenGetter = null;
+
+export function setAuthTokenGetter(getter) {
+  authTokenGetter = typeof getter === "function" ? getter : null;
+}
+
+// Attach Clerk session JWT automatically when available
+apiClient.interceptors.request.use(async (config) => {
+  if (authTokenGetter) {
+    try {
+      const token = await authTokenGetter();
+      if (token) {
+        config.headers = config.headers || {};
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+    } catch {
+      // Proceed without token if session retrieval fails transiently
+    }
+  }
+  return config;
 });
 
 // Response interceptor to handle errors cleanly

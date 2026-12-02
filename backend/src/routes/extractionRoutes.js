@@ -1,9 +1,12 @@
 const express = require("express");
 const multer = require("multer");
 const extractionController = require("../controllers/extractionController");
+const { requireClerkAuth } = require("../middleware/authMiddleware");
 const { validateTextExtraction } = require("../middleware/validationMiddleware");
 
 const router = express.Router();
+
+router.use(requireClerkAuth);
 
 // Memory storage for multer file upload
 const upload = multer({

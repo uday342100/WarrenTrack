@@ -40,6 +40,12 @@ export default function AppLayout({ onGlobalPurchaseCreated }) {
         subtitle: "Purchases with important return or warranty deadlines.",
       };
     }
+    if (path === "/knowledge-assistant") {
+      return {
+        title: "AI Knowledge Assistant",
+        subtitle: "Ask questions about your uploaded warranty and return policy PDFs.",
+      };
+    }
     if (path.startsWith("/purchases/")) {
       return {
         title: "Purchase Details",

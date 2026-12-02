@@ -28,7 +28,7 @@ class ImageKitService {
   }
 
   /**
-   * Upload image buffer or base64 string directly to ImageKit
+   * Upload image or document buffer directly to ImageKit
    */
   async uploadImage(fileBuffer, fileName = "receipt.jpg", folder = "/receipts") {
     if (!imagekit) {
@@ -55,6 +55,20 @@ class ImageKitService {
     } catch (error) {
       console.error("ImageKit upload error:", error);
       throw new Error(`ImageKit Upload Failed: ${error.message}`);
+    }
+  }
+
+  /**
+   * Best-effort delete a stored file from ImageKit by fileId
+   */
+  async deleteFile(fileId) {
+    if (!imagekit || !fileId) return false;
+    try {
+      await imagekit.deleteFile(fileId);
+      return true;
+    } catch (error) {
+      console.warn("ImageKit delete warning:", error.message);
+      return false;
     }
   }
 }

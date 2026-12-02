@@ -42,9 +42,33 @@ function validatePurchaseInput(req, res, next) {
   next();
 }
 
+/**
+ * Validates AI Knowledge Assistant chat request body
+ */
+function validateKnowledgeChat(req, res, next) {
+  if (!req.body) {
+    return sendError(res, "Request body is missing. Ensure header 'Content-Type: application/json' is set.", 400);
+  }
+  const { question, documentId, documentType } = req.body;
+  if (!question || typeof question !== "string" || question.trim().length === 0) {
+    return sendError(res, "Field 'question' is required and must be a non-empty string", 400);
+  }
+  if (question.trim().length > 1000) {
+    return sendError(res, "Question must not exceed 1000 characters", 400);
+  }
+  if (documentId && !mongoose.Types.ObjectId.isValid(documentId)) {
+    return sendError(res, `Invalid documentId format: '${documentId}'`, 400);
+  }
+  if (documentType && !["warranty", "return", "purchases", "all"].includes(documentType)) {
+    return sendError(res, "Field 'documentType' must be 'warranty', 'return', 'purchases', or 'all'", 400);
+  }
+  next();
+}
+
 module.exports = {
   validateObjectId,
   validateTextExtraction,
   validatePurchaseInput,
+  validateKnowledgeChat,
 };
 

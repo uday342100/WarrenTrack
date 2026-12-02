@@ -15,6 +15,7 @@ class PurchaseController {
 
       const purchaseData = {
         ...payload,
+        userId: req.userId,
         returnPolicy: {
           ...(payload.returnPolicy || {}),
           ...deadlineDetails.returnPolicy,
@@ -35,11 +36,11 @@ class PurchaseController {
 
   /**
    * GET /api/purchases
-   * Get all purchases sorted by urgency and purchase date
+   * Get all purchases for the authenticated user sorted by urgency and purchase date
    */
   async getAllPurchases(req, res, next) {
     try {
-      const purchases = await Purchase.find().sort({
+      const purchases = await Purchase.find({ userId: req.userId }).sort({
         "returnPolicy.deadline": 1,
         purchaseDate: -1,
       });
@@ -51,12 +52,12 @@ class PurchaseController {
 
   /**
    * GET /api/purchases/:id
-   * Get single purchase by ID
+   * Get single purchase by ID owned by the authenticated user
    */
   async getPurchaseById(req, res, next) {
     try {
       const { id } = req.params;
-      const purchase = await Purchase.findById(id);
+      const purchase = await Purchase.findOne({ _id: id, userId: req.userId });
       if (!purchase) {
         return sendError(res, `Purchase with ID '${id}' not found`, 404);
       }
@@ -68,14 +69,15 @@ class PurchaseController {
 
   /**
    * PUT /api/purchases/:id
-   * Update purchase details and recalculate deadlines
+   * Update purchase details and recalculate deadlines (owner-verified)
    */
   async updatePurchase(req, res, next) {
     try {
       const { id } = req.params;
-      const updates = req.body;
+      const updates = { ...req.body };
+      delete updates.userId;
 
-      const existing = await Purchase.findById(id);
+      const existing = await Purchase.findOne({ _id: id, userId: req.userId });
       if (!existing) {
         return sendError(res, `Purchase with ID '${id}' not found`, 404);
       }
@@ -89,6 +91,7 @@ class PurchaseController {
 
       const finalUpdate = {
         ...updates,
+        userId: req.userId,
         returnPolicy: {
           ...(mergedData.returnPolicy || {}),
           ...deadlineDetails.returnPolicy,
@@ -100,10 +103,14 @@ class PurchaseController {
         status: deadlineDetails.status,
       };
 
-      const updatedPurchase = await Purchase.findByIdAndUpdate(id, finalUpdate, {
-        new: true,
-        runValidators: true,
-      });
+      const updatedPurchase = await Purchase.findOneAndUpdate(
+        { _id: id, userId: req.userId },
+        finalUpdate,
+        {
+          new: true,
+          runValidators: true,
+        }
+      );
       return sendSuccess(res, updatedPurchase, 200, "Purchase updated successfully");
     } catch (error) {
       next(error);
@@ -112,12 +119,12 @@ class PurchaseController {
 
   /**
    * DELETE /api/purchases/:id
-   * Delete purchase record
+   * Delete purchase record (owner-verified)
    */
   async deletePurchase(req, res, next) {
     try {
       const { id } = req.params;
-      const deleted = await Purchase.findByIdAndDelete(id);
+      const deleted = await Purchase.findOneAndDelete({ _id: id, userId: req.userId });
       if (!deleted) {
         return sendError(res, `Purchase with ID '${id}' not found`, 404);
       }
@@ -129,13 +136,13 @@ class PurchaseController {
 
   /**
    * POST /api/purchases/:id/recalculate
-   * Recalculate policy & deadline rules for an existing purchase
+   * Recalculate policy & deadline rules for an existing purchase (owner-verified)
    */
   async recalculatePurchase(req, res, next) {
     try {
       const { id } = req.params;
 
-      const purchase = await Purchase.findById(id);
+      const purchase = await Purchase.findOne({ _id: id, userId: req.userId });
       if (!purchase) {
         return sendError(res, `Purchase with ID '${id}' not found`, 404);
       }
@@ -149,7 +156,11 @@ class PurchaseController {
         status: deadlineDetails.status,
       };
 
-      const updated = await Purchase.findByIdAndUpdate(id, updatedFields, { new: true });
+      const updated = await Purchase.findOneAndUpdate(
+        { _id: id, userId: req.userId },
+        updatedFields,
+        { new: true }
+      );
       return sendSuccess(res, updated, 200, "Deadlines recalculated successfully");
     } catch (error) {
       next(error);

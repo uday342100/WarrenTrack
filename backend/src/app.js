@@ -8,6 +8,7 @@ const extractionRoutes = require("./routes/extractionRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 const purchaseRoutes = require("./routes/purchaseRoutes");
 const messageRoutes = require("./routes/messageRoutes");
+const knowledgeRoutes = require("./routes/knowledgeRoutes");
 
 const app = express();
 
@@ -35,6 +36,7 @@ app.use("/api/extract", extractionRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/purchases", purchaseRoutes);
 app.use("/api/messages", messageRoutes);
+app.use("/api/knowledge", knowledgeRoutes);
 
 // 404 Route Handler
 app.use((req, res) => {

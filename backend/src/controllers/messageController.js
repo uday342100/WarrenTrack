@@ -16,7 +16,7 @@ class MessageController {
 
       if (!targetPurchase && purchaseId) {
         if (mongoose.connection.readyState === 1 && mongoose.Types.ObjectId.isValid(purchaseId)) {
-          targetPurchase = await Purchase.findById(purchaseId);
+          targetPurchase = await Purchase.findOne({ _id: purchaseId, userId: req.userId });
         }
       }
 

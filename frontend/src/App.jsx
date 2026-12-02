@@ -5,6 +5,7 @@ import DashboardPage from "./pages/DashboardPage";
 import PurchasesPage from "./pages/PurchasesPage";
 import PurchaseDetailsPage from "./pages/PurchaseDetailsPage";
 import UrgentPage from "./pages/UrgentPage";
+import KnowledgeAssistantPage from "./pages/KnowledgeAssistantPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
@@ -27,6 +28,7 @@ export default function App() {
               <Route path="purchases" element={<PurchasesPage />} />
               <Route path="purchases/:id" element={<PurchaseDetailsPage />} />
               <Route path="urgent" element={<UrgentPage />} />
+              <Route path="knowledge-assistant" element={<KnowledgeAssistantPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Route>

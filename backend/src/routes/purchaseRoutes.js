@@ -1,8 +1,12 @@
 const express = require("express");
 const purchaseController = require("../controllers/purchaseController");
+const { requireClerkAuth } = require("../middleware/authMiddleware");
 const { validateObjectId, validatePurchaseInput } = require("../middleware/validationMiddleware");
 
 const router = express.Router();
+
+// Verify Clerk authentication for all purchase routes
+router.use(requireClerkAuth);
 
 // POST /api/purchases - Create purchase
 router.post("/", validatePurchaseInput, purchaseController.createPurchase);

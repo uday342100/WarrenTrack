@@ -17,6 +17,14 @@ function errorMiddleware(err, req, res, next) {
     return sendError(res, `Invalid resource ID format: ${err.value}`, 400);
   }
 
+  // Multer file upload errors
+  if (err.name === "MulterError") {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return sendError(res, "Uploaded file exceeds the maximum allowed size of 5 MB.", 400);
+    }
+    return sendError(res, err.message || "File upload error", 400);
+  }
+
   // General error
   const statusCode = err.statusCode || 500;
   const message = err.message || "Internal Server Error";

@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   ShoppingBag,
   AlertTriangle,
+  Sparkles,
   ShieldCheck,
   X,
   Info,
@@ -28,6 +29,11 @@ export default function Sidebar({ isOpen, onClose }) {
       name: "Urgent Items",
       path: "/urgent",
       icon: AlertTriangle,
+    },
+    {
+      name: "AI Knowledge Assistant",
+      path: "/knowledge-assistant",
+      icon: Sparkles,
     },
   ];
 
